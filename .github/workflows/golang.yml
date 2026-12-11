@@ -1,0 +1,29 @@
+name: Go
+
+on:
+  push:
+    paths:
+      - "golang/**"
+      - ".github/workflows/golang.yml"
+  pull_request:
+    paths:
+      - "golang/**"
+      - ".github/workflows/golang.yml"
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: stable
+      - name: Build
+        working-directory: golang
+        run: go build -v ./...
+      - name: Vet
+        working-directory: golang
+        run: go vet ./...
+      - name: Test
+        working-directory: golang
+        run: go test -v -race ./...
